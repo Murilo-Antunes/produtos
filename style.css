@@ -9,6 +9,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color:  #242424;
 }
 
 main{
@@ -32,14 +33,15 @@ section.container{
 div.card{
     width: 250px;
     height: 350px;
-    background-color: whitesmoke;
+    background-image: repeating-radial-gradient(#000 0 0.5px, transparent 0 100%);
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     border: 1px solid rgb(133, 133, 133);
-    box-shadow: 1px 3px 4px rgba(68, 68, 68, 0.322);
+    box-shadow: 1px 3px 4px rgba(68, 68, 68, 0.13);
     padding: 10px;
+    transition: 200ms;
 }
 
 div.card p.nome{
@@ -105,6 +107,7 @@ div.card button:hover{
 }
 
 div.card.informatica:hover{
-    transition: 20ms;
-    box-shadow: -2px -1px 4px rgb(229 94 94);
+    transition: 150ms;
+    box-shadow: 1px 3px 14px #e6316d;
+    transform: scale(1.05);
 }
