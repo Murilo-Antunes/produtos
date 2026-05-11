@@ -92,3 +92,34 @@ const listaProdutos = [
     "classificacao": 4
   }
 ]
+
+
+const container = document.getElementById('container')
+
+
+const criarCard = () =>{
+  let tipoProduto = 'none'
+  listaProdutos.forEach(card =>{
+    if(String(card.categoria).toUpperCase().trim() == 'informática')
+      tipoProduto == 'informatica'
+    else if(String(card.categoria).toUpperCase().trim() == 'eletrônicos')
+      tipoProduto == 'eletronico'
+
+    const card = document.createElement('div')
+    card.classList.add('card', tipoProduto)
+
+    const figure = document.createElement('figure')
+    figure.className = 'img'
+
+    const img = document.createElement('img')
+    img.src = card.imagem
+
+    const nome = document.createElement('p')
+    nome.className = 'nome'
+    nome.textContent = card.nome
+
+    const descricao = document.createElement('p')
+    descricao.className = 'descricao'
+    descricao.textContent = card.descricao
+  })
+}
