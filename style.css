@@ -9,7 +9,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color:  #242424;
+    background-color:  #0A0B0C;
 }
 
 main{
@@ -32,23 +32,26 @@ section.container{
 
 div.card{
     width: 250px;
-    height: 350px;
-    background-image: repeating-radial-gradient(#000 0 0.5px, transparent 0 100%);
+    height: 520px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    border: 1px solid rgb(133, 133, 133);
+    align-items: flex-start;
+    justify-content: space-between;
+    border: 1px solid rgb(189, 189, 189);
     box-shadow: 1px 3px 4px rgba(68, 68, 68, 0.13);
     padding: 10px;
     transition: 200ms;
+    margin-bottom: 20px;
+    background-color: #dfdfdf;
 }
 
 div.card p.nome{
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 16px;
     margin-top: 7px;
-    color: rgb(43, 43, 43);
+    color: black;
+    align-self: baseline;
 }
 
 div.card p.descricao{
@@ -57,9 +60,9 @@ div.card p.descricao{
     color: rgb(112, 112, 112);
 }
 
-div.card p.teste_classificacao{
+div.card p.classificacao{
     margin-top: 8px;
-    align-self: flex-start;
+    align-self: baseline;
 }
 
 div.card p.preco{
@@ -78,17 +81,22 @@ div.card p.pagamento{
 }
 
 div.card figure{
-    width: 240px;
+    width: 100%;
+    height: 150px;
     display: flex;
     justify-content: center;
+    align-items: center;
     margin-top: 10px;
-    border-radius:3px;
-    backdrop-filter: blur(10px);
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: rgba(255,255,255,0.2);
 }
 
 div.card img{
-    width: 120px;
-    height: 120px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 div.card button{
@@ -108,6 +116,63 @@ div.card button:hover{
 
 div.card.informatica:hover{
     transition: 150ms;
-    box-shadow: 1px 3px 14px #e6316d;
+    box-shadow: 0px 0px 10px #e63131;
+    border: 1px solid #e63131;
     transform: scale(1.05);
+    cursor: pointer;
+}
+
+div.card.eletronico:hover{
+    transition: 150ms;
+    box-shadow: 0px 0px 10px #00eeff;
+    transform: scale(1.05);
+    border: 1px solid #31a4e6;
+    cursor: pointer;
+}
+
+.estrela{
+    content: "\2605";
+}
+
+div.card .rating{
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 8px;
+    direction: rtl;
+}
+
+div.card .rating input{
+    display: none;
+}
+
+div.card .rating label{
+    font-size: 18px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+div.card .rating label:before{
+    content: "★";
+}
+
+div.card .rating label:hover,
+div.card .rating label:hover ~ label,
+div.card .rating input:checked ~ label,
+div.card .rating input:checked ~ label ~ label,
+div.card .rating input:checked ~ label ~ label ~ label,
+div.card .rating input:checked ~ label ~ label ~ label ~ label {
+    color: #f5a623;
+}
+
+div.card .rating label{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    font-size: 18px;
+    color: #ccc;
+    cursor: pointer;
 }

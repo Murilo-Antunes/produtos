@@ -98,12 +98,16 @@ const container = document.getElementById('container')
 
 
 const criarCard = (produto) =>{
-  let tipoProduto = 'none'
+  let tipoProduto;
 
-  if(String(produto.categoria).toUpperCase().trim() == 'informática')
-    tipoProduto == 'informatica'
-  else if(String(produto.categoria).toUpperCase().trim() == 'eletrônicos')
-    tipoProduto == 'eletronico'
+  console.log(produto.categoria)
+
+  if(String(produto.categoria).toUpperCase() == 'INFORMÁTICA')
+    tipoProduto = 'informatica'
+  else if(String(produto.categoria).toUpperCase() == 'ELETRÔNICOS')
+    tipoProduto = 'eletronico'
+
+  
 
   const card = document.createElement('div')
   card.classList.add('card', tipoProduto)
@@ -122,13 +126,30 @@ const criarCard = (produto) =>{
   descricao.className = 'descricao'
   descricao.textContent = produto.descricao
 
-  const classificacao = document.createElement('p')
-  classificacao.className = 'classificacao'
-  classificacao.textContent = produto.classificacao
+  const classificacao = document.createElement('div')
+  classificacao.className = 'rating'
+
+  for (let i = 5; i >= 1; i--) {
+    const estrela = document.createElement('input')
+    estrela.type = 'radio'
+    estrela.id = `star-${produto.id}-${i}`
+    estrela.name = `star-${produto.id}`
+    estrela.value = i
+    if (produto.classificacao === i) {
+      estrela.checked = true
+    }
+
+    const label = document.createElement('label')
+    label.htmlFor = estrela.id
+    label.className = 'estrela'
+    label.title = `${i} estrela${i > 1 ? 's' : ''}`
+
+    classificacao.append(estrela, label)
+  }
 
   const preco = document.createElement('p')
   preco.className = 'preco'
-  preco.textContent = produto.preco
+  preco.textContent = `R$ ${produto.preco}, 00`
 
   const pagamento = document.createElement('p')
   pagamento.className = 'pagamento'
