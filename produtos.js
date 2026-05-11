@@ -97,29 +97,53 @@ const listaProdutos = [
 const container = document.getElementById('container')
 
 
-const criarCard = () =>{
+const criarCard = (produto) =>{
   let tipoProduto = 'none'
-  listaProdutos.forEach(card =>{
-    if(String(card.categoria).toUpperCase().trim() == 'informática')
-      tipoProduto == 'informatica'
-    else if(String(card.categoria).toUpperCase().trim() == 'eletrônicos')
-      tipoProduto == 'eletronico'
 
-    const card = document.createElement('div')
-    card.classList.add('card', tipoProduto)
+  if(String(produto.categoria).toUpperCase().trim() == 'informática')
+    tipoProduto == 'informatica'
+  else if(String(produto.categoria).toUpperCase().trim() == 'eletrônicos')
+    tipoProduto == 'eletronico'
 
-    const figure = document.createElement('figure')
-    figure.className = 'img'
+  const card = document.createElement('div')
+  card.classList.add('card', tipoProduto)
 
-    const img = document.createElement('img')
-    img.src = card.imagem
+  const figure = document.createElement('figure')
+  figure.className = 'img'
 
-    const nome = document.createElement('p')
-    nome.className = 'nome'
-    nome.textContent = card.nome
+  const img = document.createElement('img')
+  img.src =  `./img/${produto.imagem}`
 
-    const descricao = document.createElement('p')
-    descricao.className = 'descricao'
-    descricao.textContent = card.descricao
-  })
+  const nome = document.createElement('p')
+  nome.className = 'nome'
+  nome.textContent = produto.nome
+
+  const descricao = document.createElement('p')
+  descricao.className = 'descricao'
+  descricao.textContent = produto.descricao
+
+  const classificacao = document.createElement('p')
+  classificacao.className = 'classificacao'
+  classificacao.textContent = produto.classificacao
+
+  const preco = document.createElement('p')
+  preco.className = 'preco'
+  preco.textContent = produto.preco
+
+  const pagamento = document.createElement('p')
+  pagamento.className = 'pagamento'
+  pagamento.textContent = produto.pagamento
+
+  const comprar = document.createElement('button')
+  comprar.textContent = 'Comprar'
+
+  figure.replaceChildren(img)
+
+  card.replaceChildren(figure, nome, descricao, classificacao, preco, pagamento, comprar)
+
+  return card
 }
+
+const cards = listaProdutos.map(criarCard)
+
+document.getElementById('container').replaceChildren(...cards)
